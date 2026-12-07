@@ -7,8 +7,7 @@ $router = new Router();
 
 $router->get('/', function () {
     try {
-        $pdo = \App\Models\Database::getConnection();
-        $nb = $pdo->query('SELECT COUNT(*) FROM trajet')->fetchColumn();
+        $nb = count(\App\Models\Trajet::getDisponibles());
         return 'Trajets en base : ' . $nb;
     } catch (\PDOException $e) {
         error_log('Erreur de base de données : ' . $e->getMessage());
