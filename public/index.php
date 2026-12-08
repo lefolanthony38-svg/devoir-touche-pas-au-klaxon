@@ -1,18 +1,15 @@
-<?php 
+<?php
+
 require __DIR__ . '/../vendor/autoload.php';
 
 use Buki\Router\Router;
 
-$router = new Router();
+$router = new Router([
+    'paths' => ['controllers' => __DIR__ . '/../src/Controllers'],
+    'namespaces' => ['controllers' => 'App\Controllers'],
+]);
 
-$router->get('/', function () {
-    try {
-        $nb = count(\App\Models\Trajet::getDisponibles());
-        return 'Trajets en base : ' . $nb;
-    } catch (\PDOException $e) {
-        error_log('Erreur de base de données : ' . $e->getMessage());
-        return 'service indisponible, veuillez réessayer plus tard.';
-    }
-});
+$router->get('/', [\App\Controllers\AccueilController::class, 'index']);
 
 $router->run();
+
