@@ -10,7 +10,9 @@ class AccueilController
     {
         try {
             $trajets = Trajet::getDisponibles();
-            return 'Trajets en base : ' . count($trajets);
+            ob_start();
+            require __DIR__ . '/../Views/accueil/index.php';
+            return ob_get_clean();
         } catch (\PDOException $e) {
             error_log('Erreur de base de données : ' . $e->getMessage());
             return 'Service indisponible, veuillez réessayer plus tard.';

@@ -8,10 +8,12 @@ class Trajet
     {
         $pdo = Database::getConnection();
         $stmt = $pdo->query(
-            'SELECT * FROM trajet
-             WHERE nb_places_dispo > 0
-             AND date_heure_depart > NOW()
-             ORDER BY date_heure_depart'
+            'SELECT trajet.*, dep.nom AS ville_depart, arr.nom AS ville_arrivee
+            FROM trajet
+            JOIN agence dep ON dep.id_agence = trajet.id_agence_depart
+            JOIN agence arr ON arr.id_agence = trajet.id_agence_arrivee
+            WHERE nb_places_dispo > 0 AND date_heure_depart > NOW()
+            ORDER BY date_heure_depart'
         );
         return $stmt->fetchAll();
     }
