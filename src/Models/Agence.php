@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-
 class Agence {
     public static function getAgences(): array
     {
