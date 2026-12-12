@@ -18,4 +18,18 @@ class Trajet
         return $stmt->fetchAll();
     }
 
+    public static function create(array $data): bool
+    {
+        $pdo = Database::getConnection();
+        $stmt = $pdo->prepare(
+            'INSERT INTO trajet
+                (date_heure_depart, date_heure_arrivee, nb_places_total, nb_places_dispo,
+                 id_agence_depart, id_agence_arrivee, id_employe)
+             VALUES
+                (:date_heure_depart, :date_heure_arrivee, :nb_places_total, :nb_places_dispo,
+                 :id_agence_depart, :id_agence_arrivee, :id_employe)'
+        );
+
+        return $stmt->execute($data);
+    }
 }

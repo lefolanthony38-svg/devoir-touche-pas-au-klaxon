@@ -15,6 +15,7 @@ $router->get('/', [\App\Controllers\AccueilController::class, 'index']);
 $router->get('/connexion', [\App\Controllers\ConnexionController::class, 'showLoginForm']);
 $router->post('/connexion', [\App\Controllers\ConnexionController::class, 'login']);
 $router->get('/deconnexion', [\App\Controllers\ConnexionController::class, 'logout']);
+$router->get('/trajet/creer', [\App\Controllers\TrajetController::class, 'create']);
 
 $router->run();
 
