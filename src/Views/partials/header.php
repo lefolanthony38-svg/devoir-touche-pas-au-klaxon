@@ -16,3 +16,8 @@
 
     <?php endif; ?>
 </header>
+
+<?php if (isset($_SESSION['flash'])): ?>
+    <p><?= htmlspecialchars($_SESSION['flash']) ?></p>
+    <?php unset($_SESSION['flash']); ?>
+<?php endif; ?>

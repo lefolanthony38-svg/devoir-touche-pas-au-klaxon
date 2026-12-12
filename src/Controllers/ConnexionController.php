@@ -32,7 +32,7 @@ class ConnexionController
             header('Location: /');
             exit;
         }
-
+        $_SESSION['flash'] = 'Email ou mot de passe incorrect.';
         header('Location: /connexion'); // Redirige vers la page de connexion en cas d'échec
         exit;
     }
