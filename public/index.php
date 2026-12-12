@@ -10,6 +10,8 @@ $router = new Router([
 ]);
 
 $router->get('/', [\App\Controllers\AccueilController::class, 'index']);
+$router->get('/connexion', [\App\Controllers\ConnexionController::class, 'showLoginForm']);
+$router->post('/connexion', [\App\Controllers\ConnexionController::class, 'login']);
 
 $router->run();
 
