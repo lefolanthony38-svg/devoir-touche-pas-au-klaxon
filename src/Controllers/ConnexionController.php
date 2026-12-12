@@ -36,4 +36,13 @@ class ConnexionController
         header('Location: /connexion'); // Redirige vers la page de connexion en cas d'échec
         exit;
     }
+
+        public function logout(): void
+    {
+        $_SESSION = [];
+        session_destroy();
+
+        header('Location: /connexion');
+        exit;
+    }
 }
