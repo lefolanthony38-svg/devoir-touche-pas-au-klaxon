@@ -13,22 +13,27 @@ class ConnexionController
         return ob_get_clean();
     }
 
-    public function login(): bool
+    public function login(): void
     {
         $email = $_POST['email'] ?? '';
         $password = $_POST['password'] ?? '';
         $employe = Employe::getByEmail($email);
                     
         if ($employe && password_verify($password, $employe['mot_de_passe'])) {
+                       session_regenerate_id(true);
+
             $_SESSION['user'] = [
-                'id' => $employe['id_employe'],
-                'nom' => $employe['nom'],
+                'id'    => $employe['id_employe'],
+                'nom'   => $employe['nom'],
                 'email' => $employe['email'],
-                'admin' => $employe['admin']
+                'admin' => $employe['admin'],
             ];
-            return true;
+
+            header('Location: /');
+            exit;
         }
 
-        return false;
+        header('Location: /connexion'); // Redirige vers la page de connexion en cas d'échec
+        exit;
     }
 }

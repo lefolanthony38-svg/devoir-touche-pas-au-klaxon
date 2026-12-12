@@ -7,11 +7,14 @@ use Buki\Router\Router;
 $router = new Router([
     'paths' => ['controllers' => __DIR__ . '/../src/Controllers'],
     'namespaces' => ['controllers' => 'App\Controllers'],
+    'debug' => true,
 ]);
 
+session_start();
 $router->get('/', [\App\Controllers\AccueilController::class, 'index']);
 $router->get('/connexion', [\App\Controllers\ConnexionController::class, 'showLoginForm']);
 $router->post('/connexion', [\App\Controllers\ConnexionController::class, 'login']);
+
 
 $router->run();
 
