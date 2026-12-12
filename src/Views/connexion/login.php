@@ -1,4 +1,4 @@
-
+<?php require __DIR__ . '/../partials/header.php'; ?>
 <h1>Connexion</h1>
 <form method="POST" action="/connexion">
     <label for="email">Email:</label>
