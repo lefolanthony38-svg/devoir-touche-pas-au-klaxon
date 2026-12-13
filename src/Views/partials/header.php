@@ -1,24 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Touche pas au klaxon</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
 <header>
-    <a href="/">Touche pas au klaxon</a>
-    
-        <?php if (isset($_SESSION['user'])): ?>
-    <a href="/trajet/creer">Proposer un trajet</a>
-        <?php if ($_SESSION['user']['admin']): ?>
-            <a href="/admin">Tableau de bord</a>
-        <?php endif; ?>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">Touche pas au klaxon</a>
 
-        <span>Bonjour <?= htmlspecialchars($_SESSION['user']['nom']) ?></span>
-        <a href="/deconnexion">Déconnexion</a>
-
-    <?php else: ?>
-
-        <a href="/connexion">Connexion</a>
-
-    <?php endif; ?>
+            <div class="d-flex align-items-center gap-2">
+                <?php if (isset($_SESSION['user'])): ?>
+                    <a class="btn btn-primary btn-sm" href="/trajet/creer">Proposer un trajet</a>
+                    <?php if ($_SESSION['user']['admin']): ?>
+                        <a class="btn btn-outline-light btn-sm" href="/admin">Tableau de bord</a>
+                    <?php endif; ?>
+                    <span class="navbar-text text-white">Bonjour <?= htmlspecialchars($_SESSION['user']['nom']) ?></span>
+                    <a class="btn btn-outline-light btn-sm" href="/deconnexion">Déconnexion</a>
+                <?php else: ?>
+                    <a class="btn btn-outline-light btn-sm" href="/connexion">Connexion</a>
+                <?php endif; ?>
+            </div>
+        </div>
+    </nav>
 </header>
 
+<main class="container my-4">
+
 <?php if (isset($_SESSION['flash'])): ?>
-    <p><?= htmlspecialchars($_SESSION['flash']) ?></p>
+    <div class="alert alert-info"><?= htmlspecialchars($_SESSION['flash']) ?></div>
     <?php unset($_SESSION['flash']); ?>
     
 <?php endif; ?>

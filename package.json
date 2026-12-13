@@ -1,0 +1,27 @@
+{
+  "name": "touche-pas-au-klaxon",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build:css": "sass --load-path=node_modules --quiet-deps --silence-deprecation=import assets/scss/app.scss public/css/app.css"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lefolanthony38-svg/devoir-touche-pas-au-klaxon.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/lefolanthony38-svg/devoir-touche-pas-au-klaxon/issues"
+  },
+  "homepage": "https://github.com/lefolanthony38-svg/devoir-touche-pas-au-klaxon#readme",
+  "dependencies": {
+    "bootstrap": "^5.3.9"
+  },
+  "devDependencies": {
+    "sass": "^1.109.0"
+  }
+}

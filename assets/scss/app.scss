@@ -1,0 +1,13 @@
+// Palette imposée par le cahier des charges
+$primary:    #0074c7;   // bleu principal (boutons, liens)
+$secondary:  #00497c;   // bleu foncé
+$dark:       #384050;   // gris anthracite (texte, menu)
+$light:      #f1f8fc;   // bleu très clair (fond)
+$danger:     #cd2c2e;   // rouge (Supprimer, erreurs)
+$success:    #82b864;   // vert (messages OK)
+
+$body-bg:    $light;
+$body-color: $dark;
+
+@import "bootstrap/scss/bootstrap";
+
