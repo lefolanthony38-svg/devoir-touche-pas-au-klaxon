@@ -17,7 +17,9 @@ $router->post('/connexion', [\App\Controllers\ConnexionController::class, 'login
 $router->get('/deconnexion', [\App\Controllers\ConnexionController::class, 'logout']);
 $router->get('/trajet/creer', [\App\Controllers\TrajetController::class, 'create']);
 $router->post('/trajet/creer', [\App\Controllers\TrajetController::class, 'store']);
-$router->get('/trajet/creer', [\App\Controllers\TrajetController::class, 'create']);
+$router->post('/trajet/supprimer/:id', [\App\Controllers\TrajetController::class, 'delete']);
+$router->get('/trajet/modifier/:id', [\App\Controllers\TrajetController::class, 'edit']);
+$router->post('/trajet/modifier/:id', [\App\Controllers\TrajetController::class, 'update']);
 
 $router->run();
 
