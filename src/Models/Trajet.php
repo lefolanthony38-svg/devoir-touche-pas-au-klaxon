@@ -91,4 +91,26 @@ public static function update(int $idTrajet, array $data): bool
     return $stmt->execute($data);
 }
 
+public static function getAll(): array
+{
+    $pdo = Database::getConnection();
+    $stmt = $pdo->query(
+        'SELECT trajet.*, dep.nom AS ville_depart, arr.nom AS ville_arrivee,
+                emp.prenom, emp.nom
+         FROM trajet
+         JOIN agence dep ON dep.id_agence = trajet.id_agence_depart
+         JOIN agence arr ON arr.id_agence = trajet.id_agence_arrivee
+         JOIN employe emp ON emp.id_employe = trajet.id_employe
+         ORDER BY date_heure_depart'
+    );
+    return $stmt->fetchAll();
+}
+
+public static function deleteById(int $idTrajet): bool
+{
+    $pdo = Database::getConnection();
+    $stmt = $pdo->prepare('DELETE FROM trajet WHERE id_trajet = :id_trajet');
+    return $stmt->execute(['id_trajet' => $idTrajet]);
+}
+
 }

@@ -20,6 +20,13 @@ $router->post('/trajet/creer', [\App\Controllers\TrajetController::class, 'store
 $router->post('/trajet/supprimer/:id', [\App\Controllers\TrajetController::class, 'delete']);
 $router->get('/trajet/modifier/:id', [\App\Controllers\TrajetController::class, 'edit']);
 $router->post('/trajet/modifier/:id', [\App\Controllers\TrajetController::class, 'update']);
-
+$router->get('/admin', [\App\Controllers\AdminController::class, 'index']);
+$router->get('/admin/utilisateurs', [\App\Controllers\AdminController::class, 'utilisateurs']);
+$router->get('/admin/agences', [\App\Controllers\AdminController::class, 'agences']);
+$router->post('/admin/agences', [\App\Controllers\AdminController::class, 'storeAgence']);
+$router->post('/admin/agences/supprimer/:id', [\App\Controllers\AdminController::class, 'deleteAgence']);
+$router->post('/admin/agences/modifier/:id', [\App\Controllers\AdminController::class, 'updateAgence']);
+$router->get('/admin/trajets', [\App\Controllers\AdminController::class, 'trajets']);
+$router->post('/admin/trajets/supprimer/:id', [\App\Controllers\AdminController::class, 'deleteTrajet']);
 $router->run();
 

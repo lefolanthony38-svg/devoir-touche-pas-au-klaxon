@@ -16,4 +16,16 @@ class Employe {
 
         return $employe;
     }
+
+    public static function getAll(): array
+{
+    $pdo = Database::getConnection();
+    $stmt = $pdo->query(
+        'SELECT nom, prenom, email, telephone, admin
+         FROM employe
+         ORDER BY nom, prenom'
+    );
+
+    return $stmt->fetchAll();
+}
 }
