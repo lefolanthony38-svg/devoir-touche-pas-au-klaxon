@@ -7,6 +7,10 @@ use App\Models\Trajet;
 
 class AdminController
 {
+    /**
+     * Vérifie si l'utilisateur est un administrateur
+     * Redirige vers la page d'accueil si ce n'est pas le cas
+     */
     private function verifierAdmin(): void
 {
     if (!isset($_SESSION['user']) || !$_SESSION['user']['admin']) {
@@ -15,7 +19,10 @@ class AdminController
         exit;
     }
 }
-
+/**
+     * Affiche le tableau de bord de l'administrateur
+     * @return string Le contenu HTML du tableau de bord
+     */
 public function index(): string
 {
     $this->verifierAdmin();
@@ -24,7 +31,10 @@ public function index(): string
     require __DIR__ . '/../Views/admin/index.php';
     return ob_get_clean();
 }
-
+/**
+     * Affiche la liste des utilisateurs
+     * @return string Le contenu HTML de la liste des utilisateurs
+     */
 public function utilisateurs(): string
 {
     $this->verifierAdmin();
@@ -35,6 +45,10 @@ public function utilisateurs(): string
     require __DIR__ . '/../Views/admin/utilisateurs.php';
     return ob_get_clean();
 }
+/**
+     * Affiche la liste des agences
+     * @return string Le contenu HTML de la liste des agences
+     */
 public function agences(): string
 {
     $this->verifierAdmin();
@@ -45,7 +59,9 @@ public function agences(): string
     require __DIR__ . '/../Views/admin/agences.php';
     return ob_get_clean();
 }
-
+/**
+     * Crée une nouvelle agence
+     */
 public function storeAgence(): void
 {
     $this->verifierAdmin();
@@ -62,6 +78,10 @@ public function storeAgence(): void
     header('Location: /admin/agences');
     exit;
 }
+/**
+     * Supprime une agence
+     * @param int $id L'ID de l'agence à supprimer
+     */
 public function deleteAgence(int $id): void
 {
     $this->verifierAdmin();
@@ -76,6 +96,10 @@ public function deleteAgence(int $id): void
     header('Location: /admin/agences');
     exit;
 }
+/**
+     * Met à jour une agence
+     * @param int $id L'ID de l'agence à mettre à jour
+     */
 public function updateAgence(int $id): void
 {
     $this->verifierAdmin();
@@ -92,7 +116,10 @@ public function updateAgence(int $id): void
     header('Location: /admin/agences');
     exit;
 }
-
+/**
+     * Affiche la liste des trajets
+     * @return string Le contenu HTML de la liste des trajets
+     */
 public function trajets(): string
 {
     $this->verifierAdmin();
@@ -103,7 +130,10 @@ public function trajets(): string
     require __DIR__ . '/../Views/admin/trajets.php';
     return ob_get_clean();
 }
-
+/**
+     * Supprime un trajet
+     * @param int $id L'ID du trajet à supprimer
+     */
 public function deleteTrajet(int $id): void
 {
     $this->verifierAdmin();

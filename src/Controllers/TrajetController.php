@@ -7,6 +7,10 @@ use App\Models\Trajet;
 
 class TrajetController
 {
+    /**
+     * Affiche le formulaire de création d'un trajet
+     * @return string Le contenu HTML du formulaire de création
+     */
     public function create(): string
     {
         if (!isset($_SESSION['user'])) {
@@ -20,7 +24,9 @@ class TrajetController
         require __DIR__ . '/../Views/trajet/create.php';
         return ob_get_clean();
     }
-
+/**
+     * Traite la soumission du formulaire de création d'un trajet
+     */
     public function store(): void
     {
         if (!isset($_SESSION['user'])) {
@@ -60,7 +66,10 @@ class TrajetController
         header('Location: /trajet/creer');
         exit;
     }
-
+/**
+     * Supprime un trajet
+     * @param int $id L'ID du trajet à supprimer
+     */
         public function delete(int $id): void
     {
         if (!isset($_SESSION['user'])) {
@@ -77,6 +86,11 @@ class TrajetController
         header('Location: /');
         exit;
     }
+    /**
+     * Affiche le formulaire de modification d'un trajet
+     * @param int $id L'ID du trajet à modifier
+     * @return string Le contenu HTML du formulaire de modification
+     */
 public function edit(int $id): string
 {
     if (!isset($_SESSION['user'])) {
@@ -98,7 +112,10 @@ public function edit(int $id): string
     require __DIR__ . '/../Views/trajet/edit.php';
     return ob_get_clean();
 }
-
+/**
+     * Traite la soumission du formulaire de modification d'un trajet
+     * @param int $id L'ID du trajet à modifier
+     */
 public function update(int $id): void
 {
     if (!isset($_SESSION['user'])) {

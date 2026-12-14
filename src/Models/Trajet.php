@@ -3,9 +3,13 @@
 namespace App\Models;
 
 class Trajet
+
 {
-    public static function getDisponibles(): array
-    {
+    /**
+     * Récupère tous les trajets disponibles (avec des places disponibles et une date de départ future)
+     * @return array Un tableau associatif contenant les trajets disponibles
+     */ 
+  public static function getDisponibles(): array  {
         $pdo = Database::getConnection();
         $stmt = $pdo->query(
             'SELECT trajet.*,
@@ -21,7 +25,11 @@ class Trajet
         );
         return $stmt->fetchAll();
     }
-
+/**
+     * Crée un nouveau trajet
+     * @param array $data Un tableau associatif contenant les données du trajet
+     * @return bool true si le trajet a été créé, false sinon
+     */
     public static function create(array $data): bool
     {
         $pdo = Database::getConnection();
@@ -36,7 +44,12 @@ class Trajet
 
         return $stmt->execute($data);
     }
-
+/**
+ * Supprime un trajet
+ * @param int $idTrajet L'ID du trajet à supprimer
+ * @param int $idEmploye L'ID de l'employé qui a créé le trajet
+ * @return bool true si le trajet a été supprimé, false sinon
+ */
         public static function delete(int $idTrajet, int $idEmploye): bool
     {
         $pdo = Database::getConnection();
@@ -53,7 +66,12 @@ class Trajet
 
         return $stmt->rowCount() > 0;
     }
-
+/**
+ * Récupère un trajet par son ID et l'ID de l'employé qui l'a créé
+ * @param int $idTrajet L'ID du trajet
+ * @param int $idEmploye L'ID de l'employé qui a créé le trajet
+ * @return array|false Le trajet trouvé ou false s'il n'existe pas
+ */
     public static function getById(int $idTrajet, int $idEmploye): array|false
 {
     $pdo = Database::getConnection();
@@ -70,7 +88,12 @@ class Trajet
 
     return $stmt->fetch();
 }
-
+/**
+ * Met à jour un trajet
+ * @param int $idTrajet L'ID du trajet à mettre à jour
+ * @param array $data Un tableau associatif contenant les données du trajet
+ * @return bool true si le trajet a été mis à jour, false sinon
+ */
 public static function update(int $idTrajet, array $data): bool
 {
     $pdo = Database::getConnection();
@@ -90,7 +113,10 @@ public static function update(int $idTrajet, array $data): bool
 
     return $stmt->execute($data);
 }
-
+/**
+ * Récupère tous les trajets
+ * @return array Un tableau associatif contenant tous les trajets
+ */
 public static function getAll(): array
 {
     $pdo = Database::getConnection();
@@ -105,7 +131,11 @@ public static function getAll(): array
     );
     return $stmt->fetchAll();
 }
-
+/**
+ * Supprime un trajet par son ID
+ * @param int $idTrajet L'ID du trajet à supprimer
+ * @return bool true si le trajet a été supprimé, false sinon
+ */
 public static function deleteById(int $idTrajet): bool
 {
     $pdo = Database::getConnection();

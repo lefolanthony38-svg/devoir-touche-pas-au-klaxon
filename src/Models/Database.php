@@ -6,8 +6,14 @@ use PDO;
 
 class Database
 {
+    /**
+     * @var PDO|null L'instance de connexion à la base de données
+     */
     private static ?PDO $pdo = null;
-    
+    /**
+     * Récupère l'instance de connexion à la base de données
+     * @return PDO L'instance de connexion à la base de données
+     */
     public static function getConnection(): PDO
     {
         if (self::$pdo === null) {

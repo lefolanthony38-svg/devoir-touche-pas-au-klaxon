@@ -6,13 +6,19 @@ use App\Models\Employe;
 
 class ConnexionController
 { 
+    /**
+     * Affiche le formulaire de connexion
+     * @return string Le contenu HTML du formulaire de connexion
+     */
     public function showLoginForm(): string
     {
         ob_start();
         require __DIR__ . '/../Views/connexion/login.php';
         return ob_get_clean();
     }
-
+    /**
+     * Traite la soumission du formulaire de connexion
+     */
     public function login(): void
     {
         $email = $_POST['email'] ?? '';
@@ -36,7 +42,9 @@ class ConnexionController
         header('Location: /connexion'); // Redirige vers la page de connexion en cas d'échec
         exit;
     }
-
+    /**
+     * Déconnecte l'utilisateur
+     */
         public function logout(): void
     {
         $_SESSION = [];

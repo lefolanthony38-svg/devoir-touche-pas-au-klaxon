@@ -6,6 +6,10 @@ use App\Models\Trajet;
 
 class AccueilController
 {
+    /**
+     * Affiche la page d'accueil avec les trajets disponibles
+     * @return string Le contenu HTML de la page d'accueil
+     */
     public function index()
     {
         try {

@@ -1,0 +1,1 @@
+{"version":2,"defects":{"AgenceTest::testGetById":8,"TrajetTest::testDeletebyId":8},"times":{"AgenceTest::testCreate":0.006,"AgenceTest::testUpdate":0.004,"AgenceTest::testGetById":0.012,"AgenceTest::testDelete":0.001,"TrajetTest::testCreate":0.002,"TrajetTest::testDelete":0.001,"TrajetTest::testUpdate":0.001,"TrajetTest::testDeletebyId":0.001}}
