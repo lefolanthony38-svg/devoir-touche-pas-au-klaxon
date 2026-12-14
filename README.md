@@ -45,12 +45,12 @@ Projet PHP orienté objet en architecture MVC, avec MySQL, Bootstrap et Sass.
 
 ## Utilisation
 
-- **Visiteur** : la page d'accueil liste les trajets à venir qui ont encore des places, triés par date de départ.
-- **Employé connecté** (`/connexion`) :
+- **Visiteur** : la page d'accueil liste les trajets à venir qui ont encore des places (départ, arrivée, dates et heures, places disponibles), triés par date de départ.
+- **Employé connecté** (`/connexion`) : son prénom et son nom s'affichent dans l'en-tête.
   - bouton « Détails » : fenêtre avec le conducteur, son téléphone, son email et le nombre total de places ;
-  - « Proposer un trajet » (`/trajet/creer`) ;
-  - modifier ou supprimer ses propres trajets depuis l'accueil.
-- **Administrateur** (`/admin`) : lister les utilisateurs, gérer les agences (créer, modifier, supprimer), lister et supprimer les trajets.
+  - « Proposer un trajet » (`/trajet/creer`) : ses coordonnées sont pré-remplies et non modifiables ;
+  - modifier ou supprimer ses propres trajets depuis l'accueil (les places déjà réservées sont conservées).
+- **Administrateur** : le nom de l'application mène au tableau de bord (`/admin`), et le menu donne accès aux utilisateurs, aux agences (créer, modifier, supprimer) et aux trajets (lister, supprimer).
 
 Après chaque création, modification ou suppression, un message confirme l'opération.
 
