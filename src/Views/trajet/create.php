@@ -1,7 +1,24 @@
 <?php require __DIR__ . '/../partials/header.php'; ?>
 <h1>Proposer un trajet</h1>
-
 <form method="POST" action="/trajet/creer">
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Nom</label>
+            <input type="text" class="form-control" value="<?= htmlspecialchars($_SESSION['user']['nom']) ?>" readonly>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Prénom</label>
+            <input type="text" class="form-control" value="<?= htmlspecialchars($_SESSION['user']['prenom']) ?>" readonly>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Email</label>
+            <input type="text" class="form-control" value="<?= htmlspecialchars($_SESSION['user']['email']) ?>" readonly>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Téléphone</label>
+            <input type="text" class="form-control" value="<?= htmlspecialchars($_SESSION['user']['telephone']) ?>" readonly>
+        </div>
+    </div>
     <div class="mb-3">
         <label for="id_agence_depart" class="form-label">Départ :</label>
         <select id="id_agence_depart" name="id_agence_depart" class="form-select" required>

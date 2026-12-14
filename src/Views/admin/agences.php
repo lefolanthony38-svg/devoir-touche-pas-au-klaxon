@@ -3,14 +3,14 @@
 
 <ul>
     <?php foreach ($agences as $agence): ?>
-        
+
         <li>
             <form method="post" action="/admin/agences/modifier/<?= $agence['id_agence'] ?>">
                 <input type="text" name="nom" value="<?= htmlspecialchars($agence['nom']) ?>" required>
                 <button type="submit" class="btn btn-primary">Renommer</button>
             </form>
             <form method="post" action="/admin/agences/supprimer/<?= $agence['id_agence'] ?>"
-                  onsubmit="return confirm('Supprimer cette agence ?');">
+                onsubmit="return confirm('Supprimer cette agence ?');">
                 <button type="submit" class="btn btn-danger">Supprimer</button>
             </form>
         </li>

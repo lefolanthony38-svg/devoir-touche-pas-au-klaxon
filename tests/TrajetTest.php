@@ -30,7 +30,7 @@ class TrajetTest extends TestCase
 
         $this->assertTrue($resultat);
     }
-        public function testDelete(): void
+    public function testDelete(): void
     {
         Trajet::create([
             'date_heure_depart'  => '2027-01-10 08:00:00',
@@ -91,5 +91,4 @@ class TrajetTest extends TestCase
 
         $this->assertTrue($resultat);
     }
-
 }

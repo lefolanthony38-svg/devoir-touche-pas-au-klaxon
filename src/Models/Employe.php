@@ -2,7 +2,8 @@
 
 namespace App\Models;
 
-class Employe {
+class Employe
+{
     /**
      * Récupère un employé par son email
      * @param string $email L'email de l'employé
@@ -21,19 +22,19 @@ class Employe {
 
         return $employe;
     }
-/**
+    /**
      * Récupère tous les employés
      * @return array Un tableau associatif contenant tous les employés
      */
     public static function getAll(): array
-{
-    $pdo = Database::getConnection();
-    $stmt = $pdo->query(
-        'SELECT nom, prenom, email, telephone, admin
+    {
+        $pdo = Database::getConnection();
+        $stmt = $pdo->query(
+            'SELECT nom, prenom, email, telephone, admin
          FROM employe
          ORDER BY nom, prenom'
-    );
+        );
 
-    return $stmt->fetchAll();
-}
+        return $stmt->fetchAll();
+    }
 }

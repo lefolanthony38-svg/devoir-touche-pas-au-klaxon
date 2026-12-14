@@ -29,4 +29,3 @@ $router->post('/admin/agences/modifier/:id', [\App\Controllers\AdminController::
 $router->get('/admin/trajets', [\App\Controllers\AdminController::class, 'trajets']);
 $router->post('/admin/trajets/supprimer/:id', [\App\Controllers\AdminController::class, 'deleteTrajet']);
 $router->run();
-

@@ -5,7 +5,7 @@ namespace App\Controllers;
 use App\Models\Employe;
 
 class ConnexionController
-{ 
+{
     /**
      * Affiche le formulaire de connexion
      * @return string Le contenu HTML du formulaire de connexion
@@ -24,14 +24,16 @@ class ConnexionController
         $email = $_POST['email'] ?? '';
         $password = $_POST['password'] ?? '';
         $employe = Employe::getByEmail($email);
-                    
+
         if ($employe && password_verify($password, $employe['mot_de_passe'])) {
-                       session_regenerate_id(true);
+            session_regenerate_id(true);
 
             $_SESSION['user'] = [
                 'id'    => $employe['id_employe'],
                 'nom'   => $employe['nom'],
+                'prenom' => $employe['prenom'],
                 'email' => $employe['email'],
+                'telephone' => $employe['telephone'],
                 'admin' => $employe['admin'],
             ];
 
@@ -45,7 +47,7 @@ class ConnexionController
     /**
      * Déconnecte l'utilisateur
      */
-        public function logout(): void
+    public function logout(): void
     {
         $_SESSION = [];
         session_destroy();

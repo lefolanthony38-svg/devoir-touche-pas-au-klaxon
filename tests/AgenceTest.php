@@ -22,7 +22,7 @@ class AgenceTest extends TestCase
 
         $this->assertTrue($resultat);
     }
-        public function testUpdate(): void
+    public function testUpdate(): void
     {
         Agence::create('Agence Test');
         $id = (int) Database::getConnection()->lastInsertId();
@@ -31,7 +31,7 @@ class AgenceTest extends TestCase
 
         $this->assertTrue($resultat);
     }
-        public function testDelete(): void
+    public function testDelete(): void
     {
         Agence::create('Agence Test');
         $id = (int) Database::getConnection()->lastInsertId();
