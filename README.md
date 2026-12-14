@@ -43,6 +43,17 @@ Projet PHP orienté objet en architecture MVC, avec MySQL, Bootstrap et Sass.
 | Administrateur | admin@tpak.fr | 123456789 |
 | Utilisateur | sophie.dubois@email.fr | 123456789 |
 
+## Utilisation
+
+- **Visiteur** : la page d'accueil liste les trajets à venir qui ont encore des places, triés par date de départ.
+- **Employé connecté** (`/connexion`) :
+  - bouton « Détails » : fenêtre avec le conducteur, son téléphone, son email et le nombre total de places ;
+  - « Proposer un trajet » (`/trajet/creer`) ;
+  - modifier ou supprimer ses propres trajets depuis l'accueil.
+- **Administrateur** (`/admin`) : lister les utilisateurs, gérer les agences (créer, modifier, supprimer), lister et supprimer les trajets.
+
+Après chaque création, modification ou suppression, un message confirme l'opération.
+
 ## Qualité du code
 
 - Analyse statique (PHPStan, niveau 5) :
