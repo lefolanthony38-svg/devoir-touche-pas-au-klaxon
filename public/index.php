@@ -7,7 +7,7 @@ use Buki\Router\Router;
 $router = new Router([
     'paths' => ['controllers' => __DIR__ . '/../src/Controllers'],
     'namespaces' => ['controllers' => 'App\Controllers'],
-    'debug' => true,
+    'debug' => false,
 ]);
 
 session_start();
